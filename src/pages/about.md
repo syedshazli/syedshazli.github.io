@@ -12,13 +12,12 @@ Me wandering through some nature in Nova Scotia ![Nova](public/Nature2.png)
 
 Me at the New York Stock Exchange. I used to be President of the WPI Investing Association. ![WPIIA](public/StockExchange.png)
 ## Current
-I'm currently on the 3rd book of the "Before the Coffee Gets Cold" series by Toshikazu Kawaguchi, called "Before Your Memory Fades."
+I just picked up Legend of Zelda: Ocarania of Time for my first Legend of Zelda game ever! The graphics look amazing on my Switch 2, it's crazy to see how far computer graphics has come.
 
-I'm also watching "Better Call Saul" and playing "Overcooked: All You Can Eat" with my siblings.
+I'm also reading "The Davinci Code" by Dan Brown, which I picked up in a NYC bookstore, and I'm also reading the last book in the "Before the Coffee Gets Cold" series, "Before I Knew I loved You."
 
-I also just got leather gloves (they don't fit very well, but they look nice) and want to get a trenchcoat!
+I learned how to surf in SD and Santa Cruz, and hope to do so again soon. As a new grad, it's time to think about travel. My list is long, but off the top of my head might visit Malaysia, Hong Kong, then take a return to Europe, and am also going to LA and SD this week. Overall my list is quite broad, I wanna go to them hidden gems that you don't hear about a lot but are beautiful. Here's my full list,  although I know some are probably touristy, I've never visited! Colombia, Brazil, Baja California (Mexico), Bali, Malaysia, Indonesia, Japan, South Korea, Shenzen/Beijing/Shainghai (China), Hong Kong, Portugal, England, Spain, France, Switzerland, Italy, Croatia, Bosnia, Germany, Hawaii, Belgium, Netherlands, Monaco, Oman, Chicago, and then revisit LA and Maine.
 
-My current colognes are Stronger With You: Intensly, Dolce & Gabbana Light Blue, & Calvin Klein Eternity.
 #### Thanks
 
 This blog template was made by satnaing, [check it out](https://github.com/satnaing/astro-paper) if you're looking for a blog template.
