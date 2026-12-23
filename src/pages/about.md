@@ -3,7 +3,7 @@ layout: ../layouts/AboutLayout.astro
 title: "About"
 ---
 ## Hobbies
-Outside of CS/ECE/Math, I enjoy reading, cooking, playing soccer, exploring nature, traveling, investing, trying out colognes, and playing games with my younger brother. Check out the gallery below
+Outside of CS/ECE/Math, I enjoy reading, cooking, playing soccer, exploring nature, traveling, building Legos, investing, trying out colognes, and playing games with my younger brother. Check out the gallery below
 
 ## Gallery
 Me meeting David Malan![David Malan](public/Malan.png)
