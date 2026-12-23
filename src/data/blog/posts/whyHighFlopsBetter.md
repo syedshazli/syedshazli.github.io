@@ -22,4 +22,13 @@ The reason comes down to how parallelism works. We're running algorithms we crea
 
 Modern GPU's have already been designed to allow many FLOPs per second, so the bottleneck becomes memory access. ML workloads mostly have a large amount of data, most of which has to be stored in slower access memory than caches. Thus, the real bottleneck in ML workloads mostly ends up becoming optimizing memory movement.
 
-Because we buy deep learning accelerators such as GPUs to increase throughput, it's natural to judge the worklods we run on them by their throughput, which is correlated to the FLOP count. As a result, for the most part, FLOP count is so important due to what is known as a roofline model.
+Because we buy deep learning accelerators such as GPUs to increase throughput, it's natural to judge the worklods we run on them by their throughput, which is correlated to the FLOP count. However, there is a distinct difference between a FLOP count of an algorithm and FLOPS/second.
+
+A total FLOPs count for an algorithm will help tell you how complex your algorithm is and how much work it requires. Since FLOP counts still account for bytes that need to be written back to memory, deep learning researchers actually do try and reduce the FLOP count! For example, FlashAttention attemps to not write intermediate weights to HBM, thereby reducing the FLOP count, and instead recomputing it on the fly. 
+
+As total FLOPS measures the work needed, this is still different than FLOPS/second. FLOPS/second is more of a throughput measurement for your system, and as alluded to earlier, our Deep Learning Accelerators are designed to be throughput machines! AKA we want to get done with trillions of floating point operations per second in order to make paralellism worth it.
+
+Deep Learning specifically adds FLOPs to algorithms to help go faster, contrary to the Numerical Methods thought. This is mostly due to how much we care about GPU utilization. If we finish responding to one prompt really fast, we are left with the GPU being idle and instead waiting to hear back from the slow main memory. So, to prevent our precious Deep Learning Accelerators from being idle, we might add more prompts to create calculations for before reaching out to main memory, such that we are keeping our GPUs constantly fed rather than idle.
+
+# Summary
+In this post, we learned about the nuance behind FLOP counts, as well as how FLOPS are used for a variety of things, from throughput metrics to GPU utilization. Stay tuned for a post on the roofline model, created by a PHD student of David Patterson!
