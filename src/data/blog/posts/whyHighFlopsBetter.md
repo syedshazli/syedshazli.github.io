@@ -4,13 +4,14 @@ author: Syed Shazli
 pubDatetime: 2026-1-16T03:07:18Z
 slug: flops
 featured: true
-draft: true
+draft: false
 tags:
-  - GPU
+  - GPUs
   - Parallelism
   - Hardware
+  - Deep Learning
 
-description: An explanation of why higher flops is better in high performance computing, even if it may be unintuitive at first.
+description: An explanation of why higher flops is better in some applications of high performance computing, even if it may be unintuitive at first.
 ---
 
 # Abstract
