@@ -24,3 +24,5 @@ canvas:active{cursor:grabbing}canvas:focus-visible,button:focus-visible,select:f
 .place-picker{font-size:10px;color:#a6b9ca;display:flex;flex-direction:column;gap:3px;max-width:46%}
 select{font:inherit;background:#102238;border:1px solid #54708b;border-radius:5px;padding:5px;color:#fff;width:100%}
 @media(max-width:340px){.bottom{flex-wrap:wrap}.controls{margin-left:auto}.controls button{width:30px;height:30px}.credit{margin-top:5px}}
+
+.marker span{display:none}.marker.label-visible span,.marker:hover span,.marker:focus-visible span,.marker.selected span{display:block}.marker.label-left span{left:auto;right:calc(50% + 8px)}.marker:hover,.marker:focus-visible,.marker.selected{z-index:5}

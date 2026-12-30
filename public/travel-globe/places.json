@@ -1,1 +1,97 @@
-[]
+[
+  {
+    "name": "Los Angeles",
+    "lat": 34.0522,
+    "lon": -118.2437
+  },
+  {
+    "name": "San Diego",
+    "lat": 32.7157,
+    "lon": -117.1611
+  },
+  {
+    "name": "San Jose",
+    "lat": 37.3382,
+    "lon": -121.8863
+  },
+  {
+    "name": "Berkeley",
+    "lat": 37.8715,
+    "lon": -122.273
+  },
+  {
+    "name": "San Francisco",
+    "lat": 37.7749,
+    "lon": -122.4194
+  },
+  {
+    "name": "Boston",
+    "lat": 42.3601,
+    "lon": -71.0589
+  },
+  {
+    "name": "New York City",
+    "lat": 40.7128,
+    "lon": -74.006
+  },
+  {
+    "name": "Washington, DC",
+    "lat": 38.9072,
+    "lon": -77.0369
+  },
+  {
+    "name": "Carmel-by-the-Sea",
+    "lat": 36.5552,
+    "lon": -121.9233
+  },
+  {
+    "name": "Miami",
+    "lat": 25.7617,
+    "lon": -80.1918
+  },
+  {
+    "name": "Montreal",
+    "lat": 45.5019,
+    "lon": -73.5674
+  },
+  {
+    "name": "Toronto",
+    "lat": 43.6532,
+    "lon": -79.3832
+  },
+  {
+    "name": "Karachi",
+    "lat": 24.8607,
+    "lon": 67.0011
+  },
+  {
+    "name": "Cairo",
+    "lat": 30.0444,
+    "lon": 31.2357
+  },
+  {
+    "name": "Istanbul",
+    "lat": 41.0082,
+    "lon": 28.9784
+  },
+  {
+    "name": "Jamaica",
+    "lat": 18.1096,
+    "lon": -77.2975
+  },
+  {
+    "name": "Grand Canyon",
+    "lat": 36.0544,
+    "lon": -112.1401
+  },
+  {
+    "name": "Zion National Park",
+    "lat": 37.2982,
+    "lon": -113.0263
+  },
+  {
+    "name": "Houston",
+    "lat": 29.7604,
+    "lon": -95.3698
+  }
+]

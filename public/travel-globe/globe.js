@@ -68,6 +68,7 @@
     }
     ctx.putImageData(frame,0,0);
     const box=canvas.getBoundingClientRect(), outer=viewport.getBoundingClientRect(), scale=box.width/size;
+    const projected = [];
     markers.forEach((marker,i) => {
       const place=entries[i], p=project(place.lat*rad,place.lon*rad);
       const mx=box.left-outer.left+box.width/2+p.x*radius*scale;
@@ -75,7 +76,21 @@
       marker.hidden=p.z<.035 || mx<12 || mx>outer.width-12 || my<12 || my>outer.height-12;
       marker.style.left=mx+"px";
       marker.style.top=my+"px";
+      if (!marker.hidden) projected.push({marker, i, mx, my});
     });
+    // Keep pins clickable, but show only labels that fit without collisions.
+    const labels = [];
+    projected.sort((a,b)=>Number(b.i===selected)-Number(a.i===selected));
+    for (const {marker,i,mx,my} of projected) {
+      const labelWidth = Math.max(36, entries[i].name.length*6+8);
+      const left = mx+labelWidth+10 > outer.width;
+      const l = left ? mx-labelWidth-9 : mx+9, r = l+labelWidth;
+      const top = my-9, bottom = my+9;
+      const fits = l>=0 && r<=outer.width && !labels.some(q=>l<q.r+3 && r>q.l-3 && top<q.bottom+3 && bottom>q.top-3);
+      marker.classList.toggle("label-left",left);
+      marker.classList.toggle("label-visible",fits || i===selected);
+      if (fits || i===selected) labels.push({l,r,top,bottom});
+    }
   }
   function tick(now) {
     if (visible && source && now-last>38) {
