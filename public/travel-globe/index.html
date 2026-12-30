@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Travel globe</title>
+<link rel="stylesheet" href="globe.css">
+<script src="globe.js" defer></script>
+</head>
+<body>
+<main class="atlas">
+  <div class="masthead">
+    <div><span class="eyebrow">THE WORLD, IN MOTION</span><h1>Places I've explored</h1></div>
+    <label class="place-picker" hidden>Jump to a place <select id="places"><option value="">Choose a place</option></select></label>
+  </div>
+  <div class="viewport" id="viewport">
+    <canvas id="earth" width="400" height="400" tabindex="0" role="img" aria-label="Interactive Earth. Drag or use the arrow keys to rotate. Plus and minus zoom; Home resets the view."></canvas>
+    <div id="markers" class="markers"></div>
+    <div id="status" role="status">Loading Earth…</div>
+  </div>
+  <div class="bottom">
+    <div><p id="detail" aria-live="polite">More destinations coming soon.</p><span>Drag to rotate · Use + / − to zoom</span></div>
+    <div class="controls" role="group" aria-label="Globe controls">
+      <button type="button" id="motion" aria-pressed="false" aria-label="Pause rotation" title="Pause rotation">Ⅱ</button>
+      <button type="button" id="out" aria-label="Zoom out" title="Zoom out">−</button>
+      <button type="button" id="in" aria-label="Zoom in" title="Zoom in">+</button>
+      <button type="button" id="reset" aria-label="Reset view" title="Reset view">↺</button>
+    </div>
+  </div>
+  <small class="credit">Earth imagery: <a href="https://science.nasa.gov/svs/blue-marble-a-seamless-image-mosaic-of-the-earth-wms/" target="_blank" rel="noopener noreferrer">NASA Blue Marble</a></small>
+</main>
+</body>
+</html>

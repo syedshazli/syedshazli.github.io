@@ -11,6 +11,10 @@ Me meeting David Malan![David Malan](public/Malan.png)
 Me wandering through some nature in Nova Scotia ![Nova](public/Nature2.png)
 
 Me at the New York Stock Exchange. I used to be President of the WPI Investing Association. ![WPIIA](public/StockExchange.png)
+## Travel
+
+<iframe src="/travel-globe/" title="Interactive travel globe" loading="lazy" style="display:block;width:100%;height:clamp(410px,82vw,560px);border:0;border-radius:12px"></iframe>
+
 ## Current
 I just picked up Legend of Zelda: Ocarania of Time for my first Legend of Zelda game ever! The graphics look amazing on my Switch 2, it's crazy to see how far computer graphics has come.
 
