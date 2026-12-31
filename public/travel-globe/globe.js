@@ -8,6 +8,15 @@
   const detail = document.querySelector("#detail");
   const picker = document.querySelector("#places");
   const motion = document.querySelector("#motion");
+  const coordinates = document.querySelector("#coordinates");
+  const count = document.querySelector("#count");
+  const media = window.matchMedia("(prefers-color-scheme: dark)");
+  function syncTheme() {
+    let theme = media.matches ? "dark" : "light";
+    try { if (window.parent !== window) theme = window.parent.document.documentElement.dataset.theme || theme; } catch {}
+    document.documentElement.dataset.theme = theme;
+    dirty = true;
+  }
   const rad = Math.PI / 180;
   const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
   const wrap = v => ((v + Math.PI) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI) - Math.PI;
@@ -16,6 +25,13 @@
   let size = 400, radius = 0, sphere = [], frame, pixels, source, w, h;
   let entries = [], markers = [], selected = -1, pointer = null, dirty = true;
   let last = 0, visible = true;
+  let palettes;
+  syncTheme();
+  media.addEventListener("change", syncTheme);
+  try {
+    if (window.parent !== window) new MutationObserver(syncTheme).observe(window.parent.document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
+  } catch {}
+  const fmt = (n,positive,negative) => Math.abs(n).toFixed(2)+"° "+(n>=0?positive:negative);
   const setMotion = () => {
     motion.textContent = paused ? "▶" : "Ⅱ";
     motion.setAttribute("aria-pressed", String(paused));
@@ -39,7 +55,7 @@
       const rr = sx*sx + sy*sy;
       if (rr > 1) continue;
       const z = Math.sqrt(1 - rr);
-      const light = .58 + .42 * Math.max(0, (-.4*sx + .5*sy + .77*z));
+      const light = .78 + .22 * Math.max(0, (-.4*sx + .5*sy + .77*z));
       const rim = Math.pow(1-z, 3);
       sphere.push([4*(y*size+x), sx, sy, z, light, rim]);
     }
@@ -55,15 +71,23 @@
   function draw() {
     if (!source || !frame) return;
     const sin = Math.sin(latitude), cos = Math.cos(latitude);
+    const dark = document.documentElement.dataset.theme === "dark";
+    const map = palettes[dark ? 1 : 0];
+    const gridColor = dark ? [164,189,163] : [45,85,70];
     for (const [i,x,y,z,light,rim] of sphere) {
       const lat = Math.asin(clamp(y*cos+z*sin,-1,1));
       const lon = wrap(longitude+Math.atan2(x,z*cos-y*sin));
       const tx = Math.min(w-1,Math.floor((lon+Math.PI)/(2*Math.PI)*w));
       const ty = clamp(Math.floor((Math.PI/2-lat)/Math.PI*h),0,h-1);
       const j = (ty*w+tx)*4;
-      pixels[i]=source[j]*light+rim*18;
-      pixels[i+1]=source[j+1]*light+rim*56;
-      pixels[i+2]=source[j+2]*light+rim*108;
+      // Fine graticule, with a slightly stronger equator, drawn on the sphere.
+      const grid = Math.min(Math.abs(Math.sin(lat*6)),Math.abs(Math.sin(lon*6)));
+      const line = Math.max(0,1-grid/.025)*.25;
+      const edge = rim*.17;
+      for (let k=0;k<3;k++) {
+        const c=map[j+k]*light;
+        pixels[i+k]=c*(1-line-edge)+gridColor[k]*(line+edge);
+      }
       pixels[i+3]=255;
     }
     ctx.putImageData(frame,0,0);
@@ -112,6 +136,7 @@
     longitude=entries[i].lon*rad;
     latitude=clamp(entries[i].lat*rad,-1.45,1.45);
     detail.textContent=entries[i].name+(entries[i].note ? " · "+entries[i].note : "");
+    coordinates.textContent=fmt(entries[i].lat,"N","S")+" / "+fmt(entries[i].lon,"E","W");
     picker.value=String(i);
     markers.forEach((m,j)=>m.classList.toggle("selected",j===i));
     dirty=true;
@@ -119,7 +144,7 @@
   document.querySelector("#in").addEventListener("click",()=>scaleBy(1.2));
   document.querySelector("#out").addEventListener("click",()=>scaleBy(1/1.2));
   document.querySelector("#reset").addEventListener("click",()=>{
-    stop(); longitude=-95*rad; latitude=20*rad; zoom=1; selected=-1; picker.value="";
+    stop(); longitude=-95*rad; latitude=20*rad; zoom=1; selected=-1; picker.value=""; coordinates.textContent="";
     markers.forEach(m=>m.classList.remove("selected"));
     detail.textContent=entries.length ? "Select a destination to explore." : "More destinations coming soon.";
     rebuild();
@@ -150,6 +175,7 @@
   fetch("places.json").then(r=>{if(!r.ok)throw Error("Places not available");return r.json();}).then(list=>{
     entries=list.filter(p=>typeof p.name==="string" && Number.isFinite(p.lat) && Number.isFinite(p.lon) && Math.abs(p.lat)<=90 && Math.abs(p.lon)<=180);
     if(!entries.length)return;
+    count.textContent=String(entries.length).padStart(2,"0");
     picker.closest("label").hidden=false;
     detail.textContent="Select a destination to explore.";
     entries.forEach((p,i)=>{
@@ -164,6 +190,18 @@
   image.onload=()=>{
     const buffer=document.createElement("canvas");w=buffer.width=image.width;h=buffer.height=image.height;
     const bctx=buffer.getContext("2d",{willReadFrequently:true});bctx.drawImage(image,0,0);source=bctx.getImageData(0,0,w,h).data;
+    // Recolor satellite imagery into a restrained, topographic print palette once.
+    palettes=[new Uint8ClampedArray(source.length),new Uint8ClampedArray(source.length)];
+    for(let j=0;j<source.length;j+=4){
+      const [r,g,b]=[source[j],source[j+1],source[j+2]];
+      const value=(.25*r+.55*g+.2*b)/255;
+      const water=clamp((b-Math.max(r,g)-3)/23,0,1)*clamp((225-r)/40,0,1);
+      for(let m=0;m<2;m++){
+        const land=m?[125+84*value,151+77*value,111+91*value]:[108+128*value,139+103*value,99+122*value];
+        const sea=m?[32+37*value,54+47*value,59+50*value]:[153+52*value,190+41*value,180+52*value];
+        for(let k=0;k<3;k++)palettes[m][j+k]=land[k]*(1-water)+sea[k]*water;
+      }
+    }
     status.hidden=true;rebuild();requestAnimationFrame(tick);
   };
   image.onerror=()=>{status.textContent="Earth imagery is temporarily unavailable.";};
